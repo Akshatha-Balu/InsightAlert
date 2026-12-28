@@ -20,8 +20,10 @@ insightalert/
 │   │   ├── schema.sql           # Normalized SQLite schema, indexes, and analytical views
 │   │   ├── db.py                # Connection helper, FK enforcement, schema initialization
 │   │   └── generate_data.py     # Seeded synthetic data generator + integrity validator
-│   ├── context/                 # Phase 3: Velocity features, device/IP context, NetworkX graph
-│   │   └── __init__.py
+│   ├── context/                 # Multi-source aggregation & NetworkX entity graph
+│   │   ├── __init__.py
+│   │   ├── graph.py             # Heterogeneous NetworkX graph & ego-subgraph analyzer
+│   │   └── aggregator.py        # Point-in-time velocity, device/IP, graph & ML features
 │   ├── modeling/                # Phase 4: Feature engineering, XGBoost training, SHAP explanations
 │   │   └── __init__.py
 │   ├── llm/                     # Phase 5: FAISS RAG, strict JSON prompting, faithfulness checker
@@ -43,8 +45,8 @@ insightalert/
 ## Development Roadmap
 
 1. **Project Structure, Schema & Synthetic Data** *(Complete)*
-2. **Multi-Source Context Aggregation & NetworkX Graph** *(Next)*
-3. **XGBoost Risk Scoring & SHAP Explanations**
+2. **Multi-Source Context Aggregation & NetworkX Graph** *(Complete)*
+3. **XGBoost Risk Scoring & SHAP Explanations** *(Next)*
 4. **Controlled FAISS RAG + Grounded LLM Investigation Summary**
 5. **FastAPI Backend & Audit Logging**
 6. **Streamlit Analyst Workspace**
