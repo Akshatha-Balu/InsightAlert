@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+
+# Generated artifacts (reproducible via scripts)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/faiss_index/*
+!data/faiss_index/.gitkeep
+models/*.json
+models/*.pkl
+models/*.joblib
+!models/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.pytest_cache/
