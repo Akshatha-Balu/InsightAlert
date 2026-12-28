@@ -30,8 +30,13 @@ insightalert/
 │   │   ├── train.py             # StratifiedGroupKFold CV + final XGBoost artifact trainer
 │   │   ├── explain.py           # Exact SHAP TreeExplainer attributions
 │   │   └── score_alerts.py      # Batch alert scorer + MODEL_SCORED audit logger
-│   ├── llm/                     # Phase 5: FAISS RAG, strict JSON prompting, faithfulness checker
-│   │   └── __init__.py
+│   ├── llm/                     # Controlled FAISS RAG, strict prompting & faithfulness
+│   │   ├── __init__.py
+│   │   ├── schemas.py           # Strict Pydantic mini-SAR & faithfulness report schemas
+│   │   ├── rag.py               # Local FAISS policy/typology retriever (offline TF-IDF L2)
+│   │   ├── prompts.py           # Anti-hallucination XML-delimited prompt templates
+│   │   ├── faithfulness.py      # Deterministic ID, amount, policy & tone verifier
+│   │   └── summarizer.py        # OpenAI/Ollama orchestrator + retry + safe fallback
 │   ├── api/                     # Phase 6: FastAPI backend & audit logging endpoints
 │   │   └── __init__.py
 │   └── ui/                      # Phase 7: Streamlit Analyst Workspace
@@ -51,8 +56,8 @@ insightalert/
 1. **Project Structure, Schema & Synthetic Data** *(Complete)*
 2. **Multi-Source Context Aggregation & NetworkX Graph** *(Complete)*
 3. **XGBoost Risk Scoring & SHAP Explanations** *(Complete)*
-4. **Controlled FAISS RAG + Grounded LLM Investigation Summary** *(Next)*
-5. **FastAPI Backend & Audit Logging**
+4. **Controlled FAISS RAG + Grounded LLM Investigation Summary** *(Complete)*
+5. **FastAPI Backend & Audit Logging** *(Next)*
 6. **Streamlit Analyst Workspace**
 
 ---
