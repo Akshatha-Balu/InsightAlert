@@ -37,10 +37,13 @@ insightalert/
 │   │   ├── prompts.py           # Anti-hallucination XML-delimited prompt templates
 │   │   ├── faithfulness.py      # Deterministic ID, amount, policy & tone verifier
 │   │   └── summarizer.py        # OpenAI/Ollama orchestrator + retry + safe fallback
-│   ├── api/                     # Phase 6: FastAPI backend & audit logging endpoints
-│   │   └── __init__.py
-│   └── ui/                      # Phase 7: Streamlit Analyst Workspace
-│       └── __init__.py
+│   ├── api/                     # FastAPI backend & append-only audit endpoints
+│   │   ├── __init__.py
+│   │   ├── schemas.py           # Pydantic request/response models
+│   │   └── main.py              # REST API (/alerts, /investigate, /disposition, /graph, /audit-logs)
+│   └── ui/                      # Streamlit Analyst Investigation Workspace
+│       ├── __init__.py
+│       └── app.py               # Mini-SAR, SHAP bar chart, NetworkX graph & disposition UI
 ├── tests/
 │   └── test_data_integrity.py   # Automated schema, FK, linkage, and fraud pattern checks
 ├── .env.example
@@ -57,8 +60,33 @@ insightalert/
 2. **Multi-Source Context Aggregation & NetworkX Graph** *(Complete)*
 3. **XGBoost Risk Scoring & SHAP Explanations** *(Complete)*
 4. **Controlled FAISS RAG + Grounded LLM Investigation Summary** *(Complete)*
-5. **FastAPI Backend & Audit Logging** *(Next)*
-6. **Streamlit Analyst Workspace**
+5. **FastAPI Backend & Audit Logging** *(Complete)*
+6. **Streamlit Analyst Workspace** *(Complete)*
+
+---
+
+## Run the Full Application Locally
+
+```bash
+# 1. Generate synthetic DB (if not already present)
+python -m src.data.generate_data --reset --verify
+
+# 2. Train XGBoost model & score all alerts
+python -m src.modeling.train
+python -m src.modeling.score_alerts --force
+
+# 3. Build FAISS policy index
+python -m src.llm.rag --rebuild
+
+# 4. Run full automated test suite
+pytest -v
+
+# 5. Terminal A — Start FastAPI backend
+uvicorn src.api.main:app --host 127.0.0.1 --port 8000 --reload
+
+# 6. Terminal B — Launch Streamlit Analyst Workspace
+streamlit run src/ui/app.py
+```
 
 ---
 
