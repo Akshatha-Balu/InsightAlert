@@ -24,8 +24,12 @@ insightalert/
 │   │   ├── __init__.py
 │   │   ├── graph.py             # Heterogeneous NetworkX graph & ego-subgraph analyzer
 │   │   └── aggregator.py        # Point-in-time velocity, device/IP, graph & ML features
-│   ├── modeling/                # Phase 4: Feature engineering, XGBoost training, SHAP explanations
-│   │   └── __init__.py
+│   ├── modeling/                # Feature builder, XGBoost training & SHAP explainer
+│   │   ├── __init__.py
+│   │   ├── features.py          # Chronological point-in-time 47-feature matrix builder
+│   │   ├── train.py             # StratifiedGroupKFold CV + final XGBoost artifact trainer
+│   │   ├── explain.py           # Exact SHAP TreeExplainer attributions
+│   │   └── score_alerts.py      # Batch alert scorer + MODEL_SCORED audit logger
 │   ├── llm/                     # Phase 5: FAISS RAG, strict JSON prompting, faithfulness checker
 │   │   └── __init__.py
 │   ├── api/                     # Phase 6: FastAPI backend & audit logging endpoints
@@ -46,8 +50,8 @@ insightalert/
 
 1. **Project Structure, Schema & Synthetic Data** *(Complete)*
 2. **Multi-Source Context Aggregation & NetworkX Graph** *(Complete)*
-3. **XGBoost Risk Scoring & SHAP Explanations** *(Next)*
-4. **Controlled FAISS RAG + Grounded LLM Investigation Summary**
+3. **XGBoost Risk Scoring & SHAP Explanations** *(Complete)*
+4. **Controlled FAISS RAG + Grounded LLM Investigation Summary** *(Next)*
 5. **FastAPI Backend & Audit Logging**
 6. **Streamlit Analyst Workspace**
 
